@@ -21,11 +21,11 @@ RUN echo 'Metacello new baseline: '\''Seaside3'\''; repository: '\''github://Sea
   && ./pharo --headless Pharo.image st load-seaside.st
 
 # Define SeasideHelloWorld
-RUN echo "WAComponent subclass: #SeasideHelloWorld\n instanceVariableNames: ''\n classVariableNames: ''\n package: 'HelloWorld-Seaside'.!\n\nSeasideHelloWorld compile: 'renderContentOn: html\n html heading: ''Hello, World from Smalltalk Seaside''.\n html paragraph: ''Running headless on Pharo and Debian Trixie.''.\n html paragraph: ''Smalltalk version: '', SystemVersion current printString.\n html paragraph: ''Seaside version: '', (WARequestContext package packageVersion ifNil: [''unknown'']) asString.'.\n\nWAAdmin register: SeasideHelloWorld asApplicationAt: 'hello'.\nWADispatcher default defaultName: 'hello'.\n\nSmalltalk snapshot: true andQuit: true.!" > create-app.st \
+RUN echo "WAComponent subclass: #SeasideHelloWorld\n instanceVariableNames: ''\n classVariableNames: ''\n package: 'HelloWorld-Seaside'.!\n\nSeasideHelloWorld compile: 'renderContentOn: html\n html heading: ''Hello, World from Smalltalk Seaside''.\n html paragraph: ''Running headless on Pharo and Debian Trixie.'''.\n\nWAAdmin register: SeasideHelloWorld asApplicationAt: 'hello'.\nWADispatcher default defaultName: 'hello'.\n\nSmalltalk snapshot: true andQuit: true.!" > create-app.st \
   && ./pharo --headless Pharo.image st create-app.st
 
 EXPOSE 8080
 
 HEALTHCHECK --interval=35s --timeout=4s --start-period=60s CMD curl --fail --silent http://127.0.0.1:8080/hello || exit 1
 
-CMD ["/home/smalltalk/pharo", "--headless", "Pharo.image", "eval", "--no-quit", "Transcript show: 'Smalltalk version: ', SystemVersion current printString; cr. Transcript show: 'Seaside version: ', (WARequestContext package packageVersion ifNil: ['unknown']); cr. ZnZincServerAdaptor startOn: 8080"]
+CMD ["/home/smalltalk/pharo", "--headless", "Pharo.image", "eval", "--no-quit", "ZnZincServerAdaptor startOn: 8080"]

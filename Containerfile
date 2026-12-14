@@ -21,7 +21,7 @@ RUN echo 'Metacello new baseline: '\''Seaside3'\''; repository: '\''github://Sea
   && ./pharo --headless Pharo.image st load-seaside.st
 
 # Define SeasideHelloWorld
-RUN echo "WAComponent subclass: #SeasideHelloWorld\n instanceVariableNames: ''\n classVariableNames: ''\n package: 'HelloWorld-Seaside'.!\n\nSeasideHelloWorld compile: 'renderContentOn: html\n html heading: ''Hello, World from Smalltalk Seaside''.\n html paragraph: ''Running headless on Pharo and Debian Trixie.'''.\n\nWAAdmin register: SeasideHelloWorld asApplicationAt: 'hello'.\nWADispatcher default defaultName: 'hello'.\n\nSmalltalk snapshot: true andQuit: true.!" > create-app.st \
+RUN echo "WAComponent subclass: #SeasideHelloWorld\n instanceVariableNames: ''\n classVariableNames: ''\n package: 'HelloWorld-Seaside'.!\n\nSeasideHelloWorld compile: 'renderContentOn: html\n html heading: ''Hello, World from Smalltalk Seaside''.\n html paragraph: ''Running headless on Pharo and Debian Trixie.''.\n html paragraph: ''Smalltalk version: '', SystemVersion current printString.\n html paragraph: ''Seaside version: '', (WARequestContext package packageVersion ifNil: [''unknown'']) asString.'.\n\nWAAdmin register: SeasideHelloWorld asApplicationAt: 'hello'.\nWADispatcher default defaultName: 'hello'.\n\nSmalltalk snapshot: true andQuit: true.!" > create-app.st \
   && ./pharo --headless Pharo.image st create-app.st
 
 EXPOSE 8080
